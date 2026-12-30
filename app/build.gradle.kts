@@ -13,8 +13,8 @@ android {
         applicationId = "ar.telecanales"
         minSdk = 26
         targetSdk = 37
-        versionCode = 2
-        versionName = "0.2"
+        versionCode = providers.gradleProperty("apkVersionCode").orNull?.toInt() ?: 2
+        versionName = providers.gradleProperty("apkVersionName").getOrElse("0.2")
 
         val canalesUrl = providers.gradleProperty("canalesUrl").getOrElse("")
         buildConfigField("String", "CANALES_URL", "\"$canalesUrl\"")
