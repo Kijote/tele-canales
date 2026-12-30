@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-15",
+  "actualizado": "2026-12-30",
   "canales": [
     {
       "nombre": "El Nueve (Canal 9 Televida)",
@@ -798,6 +798,48 @@
           "tipo": "youtube",
           "url": "https://www.youtube.com/@Canal13RioGrande/live",
           "canal": "UCfOzoOwj2NUeGkvKb-5xHTA"
+        }
+      ]
+    },
+    {
+      "nombre": "Cámara · Aerosilla de Carlos Paz",
+      "provincia": "Córdoba",
+      "ciudad": "Villa Carlos Paz",
+      "fuentes": [
+        {
+          "tipo": "camara-youtube",
+          "canal": "UC4VCVim7hyoLDd3qrQ8ybAQ"
+        }
+      ],
+      "radios": [
+        {
+          "nombre": "Aurora Argentina",
+          "url": "https://radio13.servidorderadio.net/9512/stream"
+        },
+        {
+          "nombre": "FM UTN",
+          "url": "http://streaming.fmutn.com.ar:8000/FMUTN"
+        }
+      ]
+    },
+    {
+      "nombre": "Cámara · Mar Azul (Villa Gesell)",
+      "provincia": "Buenos Aires",
+      "ciudad": "Mar Azul",
+      "fuentes": [
+        {
+          "tipo": "hls",
+          "url": "https://cammarazul.gesell.com.ar/playlist.m3u8"
+        }
+      ],
+      "radios": [
+        {
+          "nombre": "Aurora Argentina",
+          "url": "https://radio13.servidorderadio.net/9512/stream"
+        },
+        {
+          "nombre": "FM UTN",
+          "url": "http://streaming.fmutn.com.ar:8000/FMUTN"
         }
       ]
     }
