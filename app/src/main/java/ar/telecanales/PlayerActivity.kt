@@ -175,6 +175,7 @@ class PlayerActivity : ComponentActivity() {
                     probarSiguiente()
                 } else {
                     mostrarExo()
+                    player.volume = if (radioPlayer == null) 1f else 0f
                     player.setMediaItem(
                         MediaItem.Builder().setUri(url).setMimeType(MimeTypes.APPLICATION_M3U8).build()
                     )

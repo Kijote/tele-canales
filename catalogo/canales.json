@@ -821,6 +821,27 @@
           "url": "http://streaming.fmutn.com.ar:8000/FMUTN"
         }
       ]
+    },
+    {
+      "nombre": "Cámara · Mar Azul (Villa Gesell)",
+      "provincia": "Buenos Aires",
+      "ciudad": "Mar Azul",
+      "fuentes": [
+        {
+          "tipo": "hls",
+          "url": "https://cammarazul.gesell.com.ar/playlist.m3u8"
+        }
+      ],
+      "radios": [
+        {
+          "nombre": "Aurora Argentina",
+          "url": "https://radio13.servidorderadio.net/9512/stream"
+        },
+        {
+          "nombre": "FM UTN",
+          "url": "http://streaming.fmutn.com.ar:8000/FMUTN"
+        }
+      ]
     }
   ]
 }
