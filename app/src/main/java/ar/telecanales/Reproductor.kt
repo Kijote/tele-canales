@@ -25,10 +25,13 @@ import androidx.media3.common.MimeTypes
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.datasource.DefaultHttpDataSource
+import androidx.media3.common.audio.AudioProcessor
+import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.audio.AudioSink
+import androidx.media3.exoplayer.audio.DefaultAudioSink
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.ui.PlayerView
-import kotlin.math.pow
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -91,6 +94,10 @@ class Reproductor(
     var audioPausado by mutableStateOf(false)
         private set
 
+    /** La radio ya se escucha (si no, está conectando). */
+    var radioSonando by mutableStateOf(false)
+        private set
+
     /** El dueño del canal no permite insertar su vivo: solo se puede ver en YouTube. */
     var soloEnYoutube by mutableStateOf(false)
         private set
@@ -106,7 +113,8 @@ class Reproductor(
         .setUserAgent(Catalogo.USER_AGENT)
         .setAllowCrossProtocolRedirects(true)
     private val video = nuevoPlayer()
-    private val radio = nuevoPlayer()
+    private val nivel = ProcesadorNivel()
+    private val radio = nuevoPlayer(nivel)
 
     private val playerView = PlayerView(ctx).apply {
         player = video
@@ -162,6 +170,7 @@ class Reproductor(
             }
 
             override fun onIsPlayingChanged(isPlaying: Boolean) {
+                radioSonando = isPlaying
                 if (!isPlaying) return
                 radioSono = true
                 radioReintentos = 0
@@ -190,7 +199,13 @@ class Reproductor(
         })
     }
 
-    private fun nuevoPlayer() = ExoPlayer.Builder(ctx)
+    private fun nuevoPlayer(procesador: AudioProcessor? = null) = ExoPlayer.Builder(ctx)
+        .setRenderersFactory(object : DefaultRenderersFactory(ctx) {
+            override fun buildAudioSink(context: Context, enableFloatOutput: Boolean, enableAudioOutputPlaybackParams: Boolean): AudioSink =
+                DefaultAudioSink.Builder(context)
+                    .setAudioProcessors(listOfNotNull(procesador).toTypedArray())
+                    .build()
+        })
         .setMediaSourceFactory(DefaultMediaSourceFactory(ctx).setDataSourceFactory(http))
         .setWakeMode(C.WAKE_MODE_NETWORK)
         .setHandleAudioBecomingNoisy(true)
@@ -264,19 +279,15 @@ class Reproductor(
         if (audioPausado) sonarRadio(r) else radio.pause()
     }
 
-    /** Ajuste de la persona, en pasos; se suma a la ganancia de cada radio. */
+    /** Ajuste de la persona, en pasos; se suma al volumen parejo de las radios. */
     var volumenRadio = 0
         set(valor) {
             field = valor
-            (audio as? Audio.DeRadio)?.let { nivelar(it.radio) }
+            nivel.ajusteDb = valor * DB_POR_PASO
         }
 
-    private fun nivelar(r: Radio) {
-        radio.volume = 10f.pow((r.ganancia + volumenRadio * DB_POR_PASO) / 20).coerceAtMost(1f)
-    }
-
     private fun sonarRadio(r: Radio) {
-        nivelar(r)
+        nivel.gananciaInicial = r.ganancia
         radio.setAudioAttributes(ATRIBUTOS, true)
         radio.setMediaItem(
             MediaItem.Builder().setUri(r.url).setMediaMetadata(datos(r.nombre, canal?.takeIf { it.radio == null }?.nombre)).build()

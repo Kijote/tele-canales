@@ -29,8 +29,9 @@ data class Fuente(
 )
 
 /**
- * [ganancia]: decibeles que se le restan (negativo) para que suene como la TV, a unos -23 LUFS.
- * Es -23 menos la sonoridad medida de la radio: `ffmpeg -t 40 -i URL -af ebur128 -f null -`.
+ * [ganancia]: decibeles con los que arranca (negativa baja, positiva sube). Después el [Nivelador] la
+ * ajusta solo; ponerla bien evita que los primeros segundos suenen fuertes o flojos. Es -23 menos la
+ * sonoridad medida: `ffmpeg -t 60 -i URL -af ebur128 -f null -`.
  */
 data class Radio(val id: String, val nombre: String, val url: String, val ganancia: Float = GANANCIA_TIPICA) {
     companion object {

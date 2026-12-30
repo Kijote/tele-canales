@@ -399,6 +399,8 @@ private fun FilaCanal(n: Navegacion, f: Fila) {
     val estado = when {
         !actual -> null
         n.repro.estado == Estado.CARGANDO -> "Conectando…"
+        f.canal.radio != null && n.repro.audioPausado -> "En pausa"
+        f.canal.radio != null && !n.repro.radioSonando && n.repro.estado == Estado.EN_VIVO -> "Conectando…"
         n.repro.estado == Estado.EN_ESPERA -> "En espera"
         n.repro.estado == Estado.SIN_SENAL -> if (n.repro.soloEnYoutube) "Solo en YouTube" else "Sin señal"
         else -> "● En vivo"
@@ -650,7 +652,7 @@ private fun EstadoVideo(n: Navegacion) {
             Estado.EN_VIVO -> if (r.canal?.radio != null) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text("♪ " + r.canal?.nombre.orEmpty(), color = Texto, fontSize = 20.sp)
-                    Text(if (r.audioPausado) "En pausa" else "Sonando", color = Tenue, fontSize = 13.sp)
+                    Text(if (r.audioPausado) "En pausa" else if (r.radioSonando) "Sonando" else "Conectando…", color = Tenue, fontSize = 13.sp)
                 }
             } else if (r.pausado && !r.esWeb) {
                 Boton("▶ Seguir", { r.seguir() })
@@ -764,7 +766,7 @@ private fun PanelAudio(n: Navegacion, lateral: Boolean, alto: Dp) {
                                 o.nombre,
                                 onClick = { if (pausable) n.repro.alternarPausaRadio() else n.elegirAudio(o) },
                                 elegido = esta,
-                                detalle = if (!pausable) null else if (n.repro.audioPausado) "En pausa · tocá para seguir" else "Sonando · tocá para pausar",
+                                detalle = if (!pausable) null else if (n.repro.audioPausado) "En pausa · tocá para seguir" else if (n.repro.radioSonando) "Sonando · tocá para pausar" else "Conectando…",
                                 modifier = Modifier.fillMaxWidth().then(if (esta) Modifier.focusRequester(foco) else Modifier),
                             )
                         }
