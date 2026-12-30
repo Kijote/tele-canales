@@ -1,0 +1,805 @@
+{
+  "version": 1,
+  "actualizado": "2026-12-15",
+  "canales": [
+    {
+      "nombre": "El Nueve (Canal 9 Televida)",
+      "provincia": "Mendoza",
+      "ciudad": "Mendoza",
+      "fuentes": [
+        {
+          "tipo": "hls",
+          "pagina": "https://rudo.video/live/televidaar",
+          "patron": "streamURL = '([^']+)'",
+          "url": "https://unlimited1-saopaulo.dps.live/televidaar/televidaar.smil/playlist.m3u8"
+        },
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/canal9televida/live",
+          "canal": "UCdy_YChYWXcKupwj3Z5pM1Q"
+        }
+      ]
+    },
+    {
+      "nombre": "El Siete",
+      "provincia": "Mendoza",
+      "ciudad": "Las Heras",
+      "fuentes": [
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/channel/UC64ZNqX0FQHabP8iIkmnR3A/live",
+          "canal": "UC64ZNqX0FQHabP8iIkmnR3A"
+        }
+      ]
+    },
+    {
+      "nombre": "Señal U (UNCuyo)",
+      "provincia": "Mendoza",
+      "ciudad": "Mendoza",
+      "fuentes": [
+        {
+          "tipo": "hls",
+          "url": "https://live20.bozztv.com/giatv/giatv-canal30tda/canal30tda/chunks.m3u8"
+        },
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@SenalUtv/live",
+          "canal": "UCvq7tYoH4qpl721_vb9Ckzw"
+        }
+      ]
+    },
+    {
+      "nombre": "Telesol (Canal 5)",
+      "provincia": "San Juan",
+      "ciudad": "San Juan",
+      "fuentes": [
+        {
+          "tipo": "hls",
+          "url": "https://cdn1.tvlin.net/open/telesol/playlist.m3u8"
+        },
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@telesol5sj/live",
+          "canal": "UC8wVhg3vjkM58HPTE2_ZLIg"
+        }
+      ]
+    },
+    {
+      "nombre": "Canal 8 San Juan",
+      "provincia": "San Juan",
+      "ciudad": "San Juan",
+      "fuentes": [
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/channel/UC5UKMEIoqvNDMSDz2_6Sn9g/live",
+          "canal": "UC5UKMEIoqvNDMSDz2_6Sn9g"
+        }
+      ]
+    },
+    {
+      "nombre": "Canal 13 San Juan",
+      "provincia": "San Juan",
+      "ciudad": "San Juan",
+      "fuentes": [
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@CANAL13SANJUANTV/live",
+          "canal": "UCxzVNQpuuVnG5M5F9KFwWpg"
+        }
+      ]
+    },
+    {
+      "nombre": "Canal 4 San Juan",
+      "provincia": "San Juan",
+      "ciudad": "San Juan",
+      "fuentes": [
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@canal4sanjuan774/live",
+          "canal": "UCfog62Aaprl8krSe4prh2sQ"
+        }
+      ]
+    },
+    {
+      "nombre": "San Luis +",
+      "provincia": "San Luis",
+      "ciudad": "San Luis",
+      "fuentes": [
+        {
+          "tipo": "hls",
+          "pagina": "https://api.condoristream.com/streams/bb4044cb-6501-4572-b55e-71c534d50b38/embed-info",
+          "patron": "(https:\\\\?/\\\\?/stream\\.condoristream\\.com[^\"]+?\\.m3u8)",
+          "url": "https://stream.condoristream.com/live/gFNNZzfsW2e8VsnfRnqP2oHtOMK9V8GO/index.m3u8"
+        },
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@SanLuisMas/live",
+          "canal": "UC2TE19Vc_rDQRMO5hnhqsQw"
+        }
+      ]
+    },
+    {
+      "nombre": "Canal 9 RTR",
+      "provincia": "La Rioja",
+      "ciudad": "La Rioja",
+      "fuentes": [
+        {
+          "tipo": "hls",
+          "url": "https://streaming7.locucionar.com:19360/canal9larioja/canal9larioja.m3u8"
+        }
+      ]
+    },
+    {
+      "nombre": "El Ocho (Canal 8)",
+      "provincia": "Tucumán",
+      "ciudad": "San Miguel de Tucumán",
+      "fuentes": [
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@elochotuc/live",
+          "canal": "UCYozHHDnLnQs2yc2k3t8cPA"
+        }
+      ]
+    },
+    {
+      "nombre": "Canal 10 (UNT)",
+      "provincia": "Tucumán",
+      "ciudad": "San Miguel de Tucumán",
+      "fuentes": [
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@canal10tuc/live",
+          "canal": "UCRlakPhec4-k3vkBeyWBojg"
+        }
+      ]
+    },
+    {
+      "nombre": "El Once TV (Canal 11)",
+      "provincia": "Salta",
+      "ciudad": "Salta",
+      "fuentes": [
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@ElOnceTvSalta/live",
+          "canal": "UCy-r-BQ5BQRU6rzGS73-WBQ"
+        }
+      ]
+    },
+    {
+      "nombre": "Multivisión Federal",
+      "provincia": "Salta",
+      "ciudad": "Salta",
+      "fuentes": [
+        {
+          "tipo": "hls",
+          "url": "https://videostream.shockmedia.com.ar/hls/multivisionfederal/multivisionfederal.m3u8"
+        },
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@MultivisionFederal/live",
+          "canal": "UCgnsbZ3uM53IVAzMrVF1Kkg"
+        }
+      ]
+    },
+    {
+      "nombre": "Canal 7 Jujuy",
+      "provincia": "Jujuy",
+      "ciudad": "San Salvador de Jujuy",
+      "fuentes": [
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@canal7jujuy/live",
+          "canal": "UCGV1SEZ-OdzT0NJgMrs_o_g"
+        }
+      ]
+    },
+    {
+      "nombre": "Canal 4 Jujuy",
+      "provincia": "Jujuy",
+      "ciudad": "San Salvador de Jujuy",
+      "fuentes": [
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@Canal4JujuyArg/live",
+          "canal": "UCD4OTQquAFMT8DinS4U9J7A"
+        }
+      ]
+    },
+    {
+      "nombre": "CRTV Catamarca",
+      "provincia": "Catamarca",
+      "ciudad": "Catamarca",
+      "fuentes": [
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@catamarcaradioytelevision/live",
+          "canal": "UC6WTD7N6fLA_J4ksDZbditQ"
+        }
+      ]
+    },
+    {
+      "nombre": "Canal 7 Santiago",
+      "provincia": "Santiago del Estero",
+      "ciudad": "Santiago del Estero",
+      "fuentes": [
+        {
+          "tipo": "hls",
+          "url": "https://stream.arcast.com.ar/envivo/castv/playlist.m3u8"
+        },
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@canal7santiago/live",
+          "canal": "UCLzK3Z7938SUNGoEhte69xg"
+        }
+      ]
+    },
+    {
+      "nombre": "Canal 12 Misiones",
+      "provincia": "Misiones",
+      "ciudad": "Posadas",
+      "fuentes": [
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@canal12misiones/live",
+          "canal": "UCeabX9sPDxIp3Dqg57JC-9w"
+        }
+      ]
+    },
+    {
+      "nombre": "Canal 2 Misiones",
+      "provincia": "Misiones",
+      "ciudad": "Posadas",
+      "fuentes": [
+        {
+          "tipo": "hls",
+          "url": "https://nd106.republicaservers.com:4433/hls/canal2misioness/index.m3u8"
+        }
+      ]
+    },
+    {
+      "nombre": "Misiones Cuatro",
+      "provincia": "Misiones",
+      "ciudad": "Posadas",
+      "fuentes": [
+        {
+          "tipo": "hls",
+          "url": "https://iptv.ixfo.com.ar:30443/live-HD/MISIONES4/playlist.m3u8"
+        }
+      ]
+    },
+    {
+      "nombre": "13 Max (Canal 13)",
+      "provincia": "Corrientes",
+      "ciudad": "Corrientes",
+      "fuentes": [
+        {
+          "tipo": "hls",
+          "pagina": "https://www.13maxtv.com/en-vivo/",
+          "patron": "(https://[^\"' ]+\\.m3u8)"
+        }
+      ]
+    },
+    {
+      "nombre": "Ciudad TV",
+      "provincia": "Chaco",
+      "ciudad": "Resistencia",
+      "fuentes": [
+        {
+          "tipo": "hls",
+          "url": "https://617c5175c970b.streamlock.net:4444/chacodxdtv/livenew/playlist.m3u8"
+        },
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@ciudadtvcontenidosok/live",
+          "canal": "UCNxDK6lBUeSjZeOPWOWZ6sA"
+        }
+      ]
+    },
+    {
+      "nombre": "Canal 9 Resistencia",
+      "provincia": "Chaco",
+      "ciudad": "Resistencia",
+      "fuentes": [
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@canal9chaco/live",
+          "canal": "UCQxdJrd7aydZJ37Z_EqZuJw"
+        }
+      ]
+    },
+    {
+      "nombre": "UNCAus TV",
+      "provincia": "Chaco",
+      "ciudad": "Sáenz Peña",
+      "fuentes": [
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@uncaustv/live",
+          "canal": "UCYr0h3ttisX900Up2KtT9Bw"
+        }
+      ]
+    },
+    {
+      "nombre": "Lapacho Canal 11",
+      "provincia": "Formosa",
+      "ciudad": "Formosa",
+      "fuentes": [
+        {
+          "tipo": "hls",
+          "url": "https://stmvideo6.livecastv.com/oncestream/oncestream/playlist.m3u8"
+        },
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@Canal11stream/live",
+          "canal": "UCypFZynXNq_X_bCJcqJmLdw"
+        }
+      ]
+    },
+    {
+      "nombre": "Canal 3 Formosa",
+      "provincia": "Formosa",
+      "ciudad": "Formosa",
+      "fuentes": [
+        {
+          "tipo": "hls",
+          "url": "https://stmvideo3.livecastv.com/agenfor/agenfor/playlist.m3u8"
+        }
+      ]
+    },
+    {
+      "nombre": "Canal 9 Litoral",
+      "provincia": "Entre Ríos",
+      "ciudad": "Paraná",
+      "fuentes": [
+        {
+          "tipo": "hls",
+          "url": "https://stream.arcast.live/canal9litoralhd/ngrp:canal9litoralhd_all/playlist.m3u8"
+        },
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@NueveLitoral1/live",
+          "canal": "UCDoFnq8d-jnyB7Lh_7Zyzsg"
+        }
+      ]
+    },
+    {
+      "nombre": "Elonce",
+      "provincia": "Entre Ríos",
+      "ciudad": "Paraná",
+      "fuentes": [
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@eloncecom/live",
+          "canal": "UCWzsoIEZLGLinhYrm66VD4Q"
+        }
+      ]
+    },
+    {
+      "nombre": "Canal 6 Entre Ríos",
+      "provincia": "Entre Ríos",
+      "ciudad": "Crespo",
+      "fuentes": [
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@canal6ertv/live",
+          "canal": "UCgj6Vesuxfr_fVEp-rG5sxQ"
+        }
+      ]
+    },
+    {
+      "nombre": "El Doce",
+      "provincia": "Córdoba",
+      "ciudad": "Córdoba",
+      "fuentes": [
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@eldoce/live",
+          "canal": "UCiaePeoCqpU8hBHiNrgkzrA"
+        }
+      ]
+    },
+    {
+      "nombre": "Canal 10 (UNC)",
+      "provincia": "Córdoba",
+      "ciudad": "Córdoba",
+      "fuentes": [
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@canal10cordoba/live",
+          "canal": "UCUzonpa3XKurQVycdMY70XQ"
+        }
+      ]
+    },
+    {
+      "nombre": "Telefe Córdoba",
+      "provincia": "Córdoba",
+      "ciudad": "Córdoba",
+      "fuentes": [
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@telefecordoba/live",
+          "canal": "UC3OQ66wEJaOPHK25IBdWR_g"
+        }
+      ]
+    },
+    {
+      "nombre": "Canal C",
+      "provincia": "Córdoba",
+      "ciudad": "Córdoba",
+      "fuentes": [
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/user/CanalCCordoba/live",
+          "canal": "UCncnuCzrFwWxO4Z-c1vQB2A"
+        }
+      ]
+    },
+    {
+      "nombre": "Uniteve (UNVM)",
+      "provincia": "Córdoba",
+      "ciudad": "Villa María",
+      "fuentes": [
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@uniteve/live",
+          "canal": "UC_NtgyVHyQJfy3YlM6XdQdw"
+        }
+      ]
+    },
+    {
+      "nombre": "El Tres",
+      "provincia": "Santa Fe",
+      "ciudad": "Rosario",
+      "fuentes": [
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/channel/UCW1sJwBOGgPhSPXJ-6pjF6w/live",
+          "canal": "UCW1sJwBOGgPhSPXJ-6pjF6w"
+        }
+      ]
+    },
+    {
+      "nombre": "RTS Medios",
+      "provincia": "Santa Fe",
+      "ciudad": "Santa Fe",
+      "fuentes": [
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@RTSMedios/live",
+          "canal": "UCCvR_NFSKLkPM-7zbGV2Ckg"
+        }
+      ]
+    },
+    {
+      "nombre": "Litus TV (UNL)",
+      "provincia": "Santa Fe",
+      "ciudad": "Santa Fe",
+      "fuentes": [
+        {
+          "tipo": "hls",
+          "url": "https://edge.enhdtv.com/litustv/index.m3u8"
+        }
+      ]
+    },
+    {
+      "nombre": "Aire de Santa Fe",
+      "provincia": "Santa Fe",
+      "ciudad": "Santa Fe",
+      "fuentes": [
+        {
+          "tipo": "hls",
+          "url": "https://mdstrm.com/live-stream-playlist/6931a0eb06778645348008e0.m3u8"
+        },
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/channel/UCr7TYJVXSe3_rVILo-F8Xhg/live",
+          "canal": "UCr7TYJVXSe3_rVILo-F8Xhg"
+        }
+      ]
+    },
+    {
+      "nombre": "TV Pública Pampeana",
+      "provincia": "La Pampa",
+      "ciudad": "Santa Rosa",
+      "fuentes": [
+        {
+          "tipo": "hls",
+          "url": "https://stream.arcast.com.ar/c3lapampa/ngrp:c3lapampa_all/playlist.m3u8"
+        }
+      ]
+    },
+    {
+      "nombre": "Telefe",
+      "provincia": "CABA",
+      "ciudad": "Buenos Aires",
+      "fuentes": [
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@telefe/live",
+          "canal": "UCHc3el42hXKKhjs_1vzWk9A"
+        }
+      ]
+    },
+    {
+      "nombre": "Telefe Noticias",
+      "provincia": "CABA",
+      "ciudad": "Buenos Aires",
+      "fuentes": [
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@Telefenoticias/live",
+          "canal": "UChxGASjdNEYHhVKpl667Huw"
+        }
+      ]
+    },
+    {
+      "nombre": "El Trece",
+      "provincia": "CABA",
+      "ciudad": "Buenos Aires",
+      "fuentes": [
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@eltrece/live",
+          "canal": "UC0DM_mHV2u6dj8ig51GkQwg"
+        }
+      ]
+    },
+    {
+      "nombre": "El Nueve",
+      "provincia": "CABA",
+      "ciudad": "Buenos Aires",
+      "fuentes": [
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@elnueve/live",
+          "canal": "UCUT4NmGqjrVpKf2JyiS_bbA"
+        }
+      ]
+    },
+    {
+      "nombre": "América TV",
+      "provincia": "CABA",
+      "ciudad": "Buenos Aires",
+      "fuentes": [
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@americaenvivo/live",
+          "canal": "UC6NVDkuzY2exMOVFw4i9oHw"
+        }
+      ]
+    },
+    {
+      "nombre": "Canal 7 (TV Pública)",
+      "provincia": "CABA",
+      "ciudad": "Buenos Aires",
+      "fuentes": [
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@CanalSieteOk/live",
+          "canal": "UCs231K71Bnu5295_x0MB5Pg"
+        }
+      ]
+    },
+    {
+      "nombre": "TN",
+      "provincia": "CABA",
+      "ciudad": "Buenos Aires",
+      "fuentes": [
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@todonoticias/live",
+          "canal": "UCj6PcyLvpnIRT_2W_mwa9Aw"
+        }
+      ]
+    },
+    {
+      "nombre": "C5N",
+      "provincia": "CABA",
+      "ciudad": "Buenos Aires",
+      "fuentes": [
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@c5n/live",
+          "canal": "UCFgk2Q2mVO1BklRQhSv6p0w"
+        }
+      ]
+    },
+    {
+      "nombre": "A24",
+      "provincia": "CABA",
+      "ciudad": "Buenos Aires",
+      "fuentes": [
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@a24com/live",
+          "canal": "UCR9120YBAqMfntqgRTKmkjQ"
+        }
+      ]
+    },
+    {
+      "nombre": "LN+",
+      "provincia": "CABA",
+      "ciudad": "Buenos Aires",
+      "fuentes": [
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@lanacion/live",
+          "canal": "UCba3hpU7EFBSk817y9qZkiA"
+        }
+      ]
+    },
+    {
+      "nombre": "Crónica TV",
+      "provincia": "CABA",
+      "ciudad": "Buenos Aires",
+      "fuentes": [
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@cronicatv/live",
+          "canal": "UCT7KFGv6s2a-rh2Jq8ZdM1g"
+        }
+      ]
+    },
+    {
+      "nombre": "Canal 26",
+      "provincia": "CABA",
+      "ciudad": "Buenos Aires",
+      "fuentes": [
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@canal26/live",
+          "canal": "UCrpMfcQNog595v5gAS-oUsQ"
+        }
+      ]
+    },
+    {
+      "nombre": "Canal de la Ciudad",
+      "provincia": "CABA",
+      "ciudad": "Buenos Aires",
+      "fuentes": [
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@CanalCiudadBA/live",
+          "canal": "UCOV_Vx1baZJY9Tfvgm-UI3w"
+        }
+      ]
+    },
+    {
+      "nombre": "TV UNLP",
+      "provincia": "Buenos Aires",
+      "ciudad": "La Plata",
+      "fuentes": [
+        {
+          "tipo": "hls",
+          "url": "https://stratus.stream.cespi.unlp.edu.ar/hls/tvunlp.m3u8"
+        }
+      ]
+    },
+    {
+      "nombre": "Canal 8 Mar del Plata",
+      "provincia": "Buenos Aires",
+      "ciudad": "Mar del Plata",
+      "fuentes": [
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@canal8mardelplata/live",
+          "canal": "UC74vw2W0WqJPhmnD4-GBCyw"
+        }
+      ]
+    },
+    {
+      "nombre": "RTN",
+      "provincia": "Neuquén",
+      "ciudad": "Neuquén",
+      "fuentes": [
+        {
+          "tipo": "hls",
+          "url": "https://media.neuquen.gov.ar/rtn/television/playlist.m3u8"
+        }
+      ]
+    },
+    {
+      "nombre": "Canal 7 Neuquén",
+      "provincia": "Neuquén",
+      "ciudad": "Neuquén",
+      "fuentes": [
+        {
+          "tipo": "hls",
+          "url": "https://stream.arcast.com.ar/c7nq/ngrp:c7nq_all/playlist.m3u8"
+        },
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@canal7neuquen/live",
+          "canal": "UCr4FMFRBa7BmHF_xBxJycyQ"
+        }
+      ]
+    },
+    {
+      "nombre": "Canal 10 Río Negro",
+      "provincia": "Río Negro",
+      "ciudad": "General Roca",
+      "fuentes": [
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@Canal10RN/live",
+          "canal": "UCqcRu9coKWnbrr1Ooj354PQ"
+        }
+      ]
+    },
+    {
+      "nombre": "El Seis TV",
+      "provincia": "Río Negro",
+      "ciudad": "Bariloche",
+      "fuentes": [
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@elseisTV/live",
+          "canal": "UCMy706Rhe2swaTmljCgiYVg"
+        }
+      ]
+    },
+    {
+      "nombre": "Canal 7 Chubut",
+      "provincia": "Chubut",
+      "ciudad": "Rawson",
+      "fuentes": [
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@C7Chubut/live",
+          "canal": "UCfmLIFSQSQ-4y9Jgn93nefA"
+        }
+      ]
+    },
+    {
+      "nombre": "AZM TV Canal 9",
+      "provincia": "Chubut",
+      "ciudad": "Comodoro Rivadavia",
+      "fuentes": [
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@canal9comodoro/live",
+          "canal": "UCf0t3JPPILv3Pt4GiWwU3Ew"
+        }
+      ]
+    },
+    {
+      "nombre": "Canal 9 Santa Cruz",
+      "provincia": "Santa Cruz",
+      "ciudad": "Río Gallegos",
+      "fuentes": [
+        {
+          "tipo": "hls",
+          "url": "https://vivo.cdnvid.com/canal9.m3u8"
+        }
+      ]
+    },
+    {
+      "nombre": "TV Pública Fueguina",
+      "provincia": "Tierra del Fuego",
+      "ciudad": "Ushuaia",
+      "fuentes": [
+        {
+          "tipo": "hls",
+          "url": "https://nd106.republicaservers.com:4433/hls/c8094/index.m3u8"
+        },
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@tvpublicafueguina/live",
+          "canal": "UCCFKUBNqgjkHGYgfviH_Czw"
+        }
+      ]
+    },
+    {
+      "nombre": "Canal 13 Río Grande",
+      "provincia": "Tierra del Fuego",
+      "ciudad": "Río Grande",
+      "fuentes": [
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@Canal13RioGrande/live",
+          "canal": "UCfOzoOwj2NUeGkvKb-5xHTA"
+        }
+      ]
+    }
+  ]
+}
