@@ -25,11 +25,14 @@ data class Fuente(
     val canal: String? = null,
 )
 
+data class Radio(val nombre: String, val url: String)
+
 data class Canal(
     val nombre: String,
     val provincia: String,
     val ciudad: String,
     val fuentes: List<Fuente>,
+    val radios: List<Radio> = emptyList(),
 )
 
 /** Resultado de cargar el catálogo y de dónde salió (para mostrarlo en pantalla). */
@@ -64,6 +67,12 @@ object Catalogo {
             val c = arr.getJSONObject(i)
             val fs = c.getJSONArray("fuentes")
             Canal(
+                radios = c.optJSONArray("radios")?.let { radios ->
+                    (0 until radios.length()).map { index ->
+                        val radio = radios.getJSONObject(index)
+                        Radio(radio.getString("nombre"), radio.getString("url"))
+                    }
+                }.orEmpty(),
                 nombre = c.getString("nombre"),
                 provincia = c.getString("provincia"),
                 ciudad = c.optString("ciudad"),

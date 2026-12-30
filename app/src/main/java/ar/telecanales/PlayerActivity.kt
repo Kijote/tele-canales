@@ -1,5 +1,8 @@
 package ar.telecanales
 
+import android.app.AlertDialog
+import android.view.Gravity
+import android.widget.Button
 import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -46,6 +49,9 @@ class PlayerActivity : ComponentActivity() {
     private var web: WebView? = null
     private lateinit var fuentes: List<Fuente>
     private var siguienteFuente = 0
+    private var radioPlayer: ExoPlayer? = null
+    private var audioButton: Button? = null
+    private var radioIndex = -1
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -92,7 +98,53 @@ class PlayerActivity : ComponentActivity() {
         raiz = FrameLayout(this).apply { addView(playerView, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT)) }
         setContentView(raiz)
 
+        val nombres = i.getStringArrayListExtra(EXTRA_RADIOS).orEmpty()
+        val streams = i.getStringArrayListExtra(EXTRA_STREAMS).orEmpty()
+        if (nombres.isNotEmpty() && nombres.size == streams.size) {
+            configurarAudio(nombres, streams, savedInstanceState?.getInt("radioIndex", -1) ?: -1)
+        }
         probarSiguiente()
+    }
+
+    private fun configurarAudio(nombres: List<String>, streams: List<String>, guardada: Int) {
+        val audio = ExoPlayer.Builder(this).build()
+        radioPlayer = audio
+        val opciones = listOf("Sin radio") + nombres
+        val boton = Button(this)
+        audioButton = boton
+        fun seleccionar(index: Int) {
+            radioIndex = index
+            boton.text = "Audio · " + opciones[index + 1]
+            audio.stop()
+            audio.clearMediaItems()
+            if (index >= 0) {
+                audio.setMediaItem(MediaItem.fromUri(streams[index]))
+                audio.prepare()
+                audio.play()
+            }
+        }
+        audio.addListener(object : Player.Listener {
+            override fun onPlayerError(error: PlaybackException) {
+                seleccionar(-1)
+                Toast.makeText(this@PlayerActivity, "Radio sin señal. Podés elegir otra.", Toast.LENGTH_LONG).show()
+            }
+        })
+        boton.setOnClickListener {
+            AlertDialog.Builder(this)
+                .setTitle("Audio de la cámara")
+                .setSingleChoiceItems(opciones.toTypedArray(), radioIndex + 1) { dialog, posicion ->
+                    seleccionar(posicion - 1)
+                    dialog.dismiss()
+                }.show()
+        }
+        raiz.addView(boton, FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM or Gravity.END))
+        seleccionar(guardada.takeIf { it in streams.indices } ?: -1)
+        boton.requestFocus()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt("radioIndex", radioIndex)
     }
 
     private fun probarSiguiente() {
@@ -104,6 +156,10 @@ class PlayerActivity : ComponentActivity() {
         }
         val f = fuentes[siguienteFuente++]
         when (f.tipo) {
+            "camara-youtube" -> lifecycleScope.launch {
+                val video = f.canal?.let { Catalogo.videoEnVivo(it) }
+                if (video == null) probarSiguiente() else mostrarYoutube(f, video)
+            }
             "youtube" -> if (f.canal == null) abrirAppYoutube(f) else lifecycleScope.launch {
                 val video = Catalogo.videoEnVivo(f.canal)
                 if (video != null) {
@@ -159,9 +215,14 @@ class PlayerActivity : ComponentActivity() {
         }
         web = w
         raiz.addView(w, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
-        w.requestFocus()
+        if (f.tipo == "camara-youtube") {
+            audioButton?.bringToFront()
+            audioButton?.requestFocus()
+        } else {
+            w.requestFocus()
+        }
         // El embed exige un origen (Referer) https; sin eso YouTube responde error 153.
-        w.loadDataWithBaseURL("$ORIGEN/", htmlYoutube(video), "text/html", "utf-8", null)
+        w.loadDataWithBaseURL("$ORIGEN/", htmlYoutube(video, f.tipo == "camara-youtube"), "text/html", "utf-8", null)
     }
 
     /** Lo llama el JavaScript del reproductor cuando YouTube no puede reproducir el vivo. */
@@ -175,8 +236,12 @@ class PlayerActivity : ComponentActivity() {
                     "100" -> "el vivo terminó"
                     else -> "YouTube devolvió error $codigo"
                 }
-                Toast.makeText(this@PlayerActivity, "$title: $motivo. Abriendo YouTube…", Toast.LENGTH_LONG).show()
-                abrirAppYoutube(f)
+                if (f.tipo == "camara-youtube") {
+                    probarSiguiente()
+                } else {
+                    Toast.makeText(this@PlayerActivity, "$title: $motivo. Abriendo YouTube…", Toast.LENGTH_LONG).show()
+                    abrirAppYoutube(f)
+                }
             }
         }
     }
@@ -193,6 +258,7 @@ class PlayerActivity : ComponentActivity() {
 
     override fun onStop() {
         super.onStop()
+        radioPlayer?.pause()
         player.pause()
         web?.onPause()
     }
@@ -200,11 +266,13 @@ class PlayerActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         if (::player.isInitialized && player.mediaItemCount > 0 && web == null) player.play()
+        if (radioIndex >= 0) radioPlayer?.play()
         web?.onResume()
     }
 
     override fun onDestroy() {
         web?.destroy()
+        radioPlayer?.release()
         player.release()
         super.onDestroy()
     }
@@ -213,6 +281,8 @@ class PlayerActivity : ComponentActivity() {
         private const val TAG = "TeleCanales"
         private const val ORIGEN = "https://ar.telecanales"
 
+        private const val EXTRA_RADIOS = "radios"
+        private const val EXTRA_STREAMS = "streams"
         private const val EXTRA_NOMBRE = "nombre"
         private const val EXTRA_TIPOS = "tipos"
         private const val EXTRA_URLS = "urls"
@@ -221,7 +291,7 @@ class PlayerActivity : ComponentActivity() {
         private const val EXTRA_CANALES = "canales"
 
         /** Página con el iframe oficial del video en vivo y la IFrame API para enterarse de los errores. */
-        private fun htmlYoutube(video: String) = """
+        private fun htmlYoutube(video: String, silenciar: Boolean) = """
             <!DOCTYPE html>
             <html><head>
             <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -231,11 +301,11 @@ class PlayerActivity : ComponentActivity() {
             </style>
             </head><body>
             <iframe id="p" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen
-              src="https://www.youtube.com/embed/$video?autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin=$ORIGEN"></iframe>
+              src="https://www.youtube.com/embed/$video?autoplay=1&mute=${if (silenciar) 1 else 0}&playsinline=1&rel=0&enablejsapi=1&origin=$ORIGEN"></iframe>
             <script>
               function onYouTubeIframeAPIReady() {
                 new YT.Player('p', { events: {
-                  onReady: function (e) { e.target.playVideo(); },
+                  onReady: function (e) { ${if (silenciar) "e.target.mute();" else ""} e.target.playVideo(); },
                   onError: function (e) { Puente.error(String(e.data)); }
                 }});
               }
@@ -251,6 +321,8 @@ class PlayerActivity : ComponentActivity() {
             ctx.startActivity(
                 Intent(ctx, PlayerActivity::class.java)
                     .putExtra(EXTRA_NOMBRE, canal.nombre)
+                    .putStringArrayListExtra(EXTRA_RADIOS, ArrayList(canal.radios.map { it.nombre }))
+                    .putStringArrayListExtra(EXTRA_STREAMS, ArrayList(canal.radios.map { it.url }))
                     .putStringArrayListExtra(EXTRA_TIPOS, ArrayList(f.map { it.tipo }))
                     .putStringArrayListExtra(EXTRA_URLS, ArrayList(f.map { it.url.orEmpty() }))
                     .putStringArrayListExtra(EXTRA_PAGINAS, ArrayList(f.map { it.pagina.orEmpty() }))
