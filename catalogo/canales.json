@@ -12,7 +12,7 @@
       "id": "aurora-argentina",
       "nombre": "Aurora Argentina",
       "url": "https://radio13.servidorderadio.net/9512/stream",
-      "ganancia": -14
+      "ganancia": -15
     },
     {
       "id": "montecristo",
@@ -30,13 +30,13 @@
       "id": "fm-utn",
       "nombre": "FM UTN",
       "url": "http://streaming.fmutn.com.ar:8000/FMUTN",
-      "ganancia": -8
+      "ganancia": -7
     },
     {
       "id": "brava",
       "nombre": "Brava",
       "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/BRAVA_FM949.mp3",
-      "ganancia": -6
+      "ganancia": -5
     },
     {
       "id": "metropolitana",
@@ -47,26 +47,26 @@
     {
       "id": "una",
       "nombre": "Una",
-      "url": "https://icecast.unomedios.com.ar/una",
-      "ganancia": -14
+      "url": "https://icecast.grupoamericainterior.com.ar/una",
+      "ganancia": -11
     },
     {
       "id": "radio-universidad",
       "nombre": "Radio Universidad",
       "url": "https://fm.uncu.edu.ar/",
-      "ganancia": -11
+      "ganancia": -12
     },
     {
       "id": "ayer",
       "nombre": "Ayer",
-      "url": "https://icecast.unomedios.com.ar/ayer",
-      "ganancia": -9
+      "url": "https://icecast.grupoamericainterior.com.ar/ayer",
+      "ganancia": -11
     },
     {
       "id": "nihuil",
       "nombre": "Nihuil",
       "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/NIHUIL_AM680AAC.aac",
-      "ganancia": 0
+      "ganancia": -10
     },
     {
       "id": "estacion-del-sol",
@@ -78,13 +78,13 @@
       "id": "del-sol-fiesta",
       "nombre": "Del Sol - Fiesta",
       "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/del_sol_fiesta/radio.mp3/:8150",
-      "ganancia": -17
+      "ganancia": -15
     },
     {
       "id": "del-sol-lentos",
       "nombre": "Del Sol - Lentos",
       "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/del_sol_lentos/radio.mp3/:8110",
-      "ganancia": -14
+      "ganancia": -13
     },
     {
       "id": "del-sol-play",
@@ -96,37 +96,37 @@
       "id": "del-sol-retro",
       "nombre": "Del Sol - Retro",
       "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/del_sol_retro/radio.mp3/:8130",
-      "ganancia": -10
+      "ganancia": -12
     },
     {
       "id": "del-sol-rock",
       "nombre": "Del Sol - Rock",
       "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/del_sol_rock/radio.mp3/:8140",
-      "ganancia": -8
+      "ganancia": -14
     },
     {
       "id": "red-101",
       "nombre": "Red 101",
       "url": "https://server7.hostradios.com/8114/stream",
-      "ganancia": 0
+      "ganancia": -4
     },
     {
       "id": "radio-2",
       "nombre": "Radio 2",
       "url": "https://edge-st1-audio.masterhost.com.ar/listen/radio_2_fm/radio.mp3",
-      "ganancia": -1
+      "ganancia": -2
     },
     {
       "id": "lv-10",
       "nombre": "LV 10",
       "url": "https://streamserver-2.xyz:8000/radio.aac",
-      "ganancia": -18
+      "ganancia": -17
     },
     {
       "id": "vorterix-mendoza",
       "nombre": "Vorterix Mendoza",
       "url": "https://radios.solumedia.com/6560/stream",
-      "ganancia": -15
+      "ganancia": -14
     },
     {
       "id": "fm-del-mar-gesell",
@@ -137,8 +137,8 @@
     {
       "id": "atlantica-gesell",
       "nombre": "Atlántica 102.9 (Villa Gesell)",
-      "url": "https://streaming01.shockmedia.com.ar:10362/",
-      "ganancia": 0
+      "url": "https://streaming01.shockmedia.com.ar:10362/stream",
+      "ganancia": 5
     },
     {
       "id": "la-villa-gesell",
@@ -150,7 +150,7 @@
       "id": "beach-gesell",
       "nombre": "Radio Beach 91.5 (Villa Gesell)",
       "url": "https://sc.host-live.com/8048/stream",
-      "ganancia": -9
+      "ganancia": -11
     },
     {
       "id": "acqua-gesell",
