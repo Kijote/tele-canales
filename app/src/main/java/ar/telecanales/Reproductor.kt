@@ -245,8 +245,16 @@ class Reproductor(
             nuevo.esCamara -> conAudio
             else -> Audio.Original
         }
-        if (nuevoAudio != audio) elegirAudio(nuevoAudio)
-        else if (nuevo.radio != null && estado == Estado.SIN_SENAL) sonarRadio(nuevo.radio)
+        val sonaba = (audio as? Audio.DeRadio)?.radio
+        val radioNueva = (nuevoAudio as? Audio.DeRadio)?.radio
+        val mismaRadio = sonaba != null && sonaba.id == radioNueva?.id
+        if (nuevoAudio != audio && mismaRadio && sonaba?.url == radioNueva?.url) {
+            audio = nuevoAudio // El catálogo cambió solo el nombre o la ganancia: no se corta.
+        } else if (nuevoAudio != audio) {
+            val seguirEnPausa = mismaRadio && audioPausado
+            elegirAudio(nuevoAudio)
+            if (seguirEnPausa) radio.pause()
+        } else if (nuevo.radio != null && estado == Estado.SIN_SENAL) sonarRadio(nuevo.radio)
         if (!mismoVideo || estado == Estado.SIN_SENAL) {
             reintentos = 0
             desdeElPrincipio()

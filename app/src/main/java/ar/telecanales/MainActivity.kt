@@ -21,6 +21,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -63,7 +64,19 @@ class MainActivity : ComponentActivity() {
             }
             Interfaz(app)
         }
+        lifecycleScope.launch {
+            // Se revisa seguido en vez de esperar 12 h de una: la espera no avanza con el aparato dormido,
+            // y así también se reintenta pronto si no había internet.
+            while (true) {
+                delay(REVISION_MS)
+                if (vencido(CADA_MS)) descargarCatalogo()
+            }
+        }
     }
+
+    /** Sin descarga exitosa desde que se inició la app, o hace más de [ms] (cuenta el tiempo dormido). */
+    private fun vencido(ms: Long) =
+        ultimaDescarga == 0L || SystemClock.elapsedRealtime() - ultimaDescarga > ms
 
     /** Muestra enseguida lo que hay guardado y lo reemplaza cuando llega el catálogo remoto. */
     private fun descargarCatalogo() {
@@ -113,9 +126,8 @@ class MainActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         app.repro.retomar()
-        // En la TV la app puede quedar días abierta: al volver también se actualiza.
-        val vencido = SystemClock.elapsedRealtime() - ultimaDescarga > 15 * 60_000
-        if (ultimaDescarga == 0L || vencido) descargarCatalogo()
+        // Al iniciar siempre se descarga; al volver, si pasó un rato.
+        if (vencido(AL_VOLVER_MS)) descargarCatalogo()
     }
 
     override fun onStop() {
@@ -128,5 +140,12 @@ class MainActivity : ComponentActivity() {
     override fun onDestroy() {
         app.repro.liberar()
         super.onDestroy()
+    }
+
+    private companion object {
+        /** Con la app abierta, el catálogo se vuelve a descargar cada 12 horas. */
+        const val CADA_MS = 12 * 60 * 60_000L
+        const val REVISION_MS = 10 * 60_000L
+        const val AL_VOLVER_MS = 15 * 60_000L
     }
 }
