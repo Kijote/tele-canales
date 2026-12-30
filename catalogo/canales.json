@@ -127,6 +127,42 @@
       "nombre": "Vorterix Mendoza",
       "url": "https://radios.solumedia.com/6560/stream",
       "ganancia": -15
+    },
+    {
+      "id": "fm-del-mar-gesell",
+      "nombre": "FM del Mar 94.7 (Villa Gesell)",
+      "url": "https://icecast.gesatel.com.ar:8443/vivo",
+      "ganancia": -2
+    },
+    {
+      "id": "atlantica-gesell",
+      "nombre": "Atlántica 102.9 (Villa Gesell)",
+      "url": "https://streaming01.shockmedia.com.ar:10362/",
+      "ganancia": 0
+    },
+    {
+      "id": "la-villa-gesell",
+      "nombre": "FM La Villa 91.1 (Villa Gesell)",
+      "url": "https://emisora.zonasinergia.com/8366/stream",
+      "ganancia": -8
+    },
+    {
+      "id": "beach-gesell",
+      "nombre": "Radio Beach 91.5 (Villa Gesell)",
+      "url": "https://sc.host-live.com/8048/stream",
+      "ganancia": -9
+    },
+    {
+      "id": "acqua-gesell",
+      "nombre": "Acqua (Villa Gesell)",
+      "url": "https://strcdn.klm99.com:10985/acquavillagesell",
+      "ganancia": -16
+    },
+    {
+      "id": "planet-music-gesell",
+      "nombre": "Planet Music 91.9 (Villa Gesell)",
+      "url": "https://strcdn.klm99.com:10986/planetvillagesell",
+      "ganancia": -11
     }
   ],
   "canales": [
