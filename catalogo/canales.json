@@ -813,12 +813,88 @@
       ],
       "radios": [
         {
+          "nombre": "Zafiro",
+          "url": "https://01.solumedia.com.ar:9030/stream"
+        },
+        {
           "nombre": "Aurora Argentina",
           "url": "https://radio13.servidorderadio.net/9512/stream"
         },
         {
+          "nombre": "Montecristo",
+          "url": "https://icecast.grupoamericainterior.com.ar/Monte"
+        },
+        {
+          "nombre": "La Red (Bs. As.)",
+          "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/LA_RED_AM910AAC.aac"
+        },
+        {
           "nombre": "FM UTN",
           "url": "http://streaming.fmutn.com.ar:8000/FMUTN"
+        },
+        {
+          "nombre": "Brava",
+          "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/BRAVA_FM949.mp3"
+        },
+        {
+          "nombre": "Metropolitana",
+          "url": "https://masservidor.net:7176/;"
+        },
+        {
+          "nombre": "Una",
+          "url": "https://icecast.unomedios.com.ar/una"
+        },
+        {
+          "nombre": "Radio Universidad",
+          "url": "https://fm.uncu.edu.ar/"
+        },
+        {
+          "nombre": "Ayer",
+          "url": "https://icecast.unomedios.com.ar/ayer"
+        },
+        {
+          "nombre": "Nihuil",
+          "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/NIHUIL_AM680AAC.aac"
+        },
+        {
+          "nombre": "Estación del Sol",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/estacion_del_sol_1009/radio.mp3/:8100"
+        },
+        {
+          "nombre": "Del Sol - Fiesta",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/del_sol_fiesta/radio.mp3/:8150"
+        },
+        {
+          "nombre": "Del Sol - Lentos",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/del_sol_lentos/radio.mp3/:8110"
+        },
+        {
+          "nombre": "Del Sol - Play",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/del_sol_play/radio.mp3/:8120"
+        },
+        {
+          "nombre": "Del Sol - Retro",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/del_sol_retro/radio.mp3/:8130"
+        },
+        {
+          "nombre": "Del Sol - Rock",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/del_sol_rock/radio.mp3/:8140"
+        },
+        {
+          "nombre": "Red 101",
+          "url": "https://server7.hostradios.com/8114/stream"
+        },
+        {
+          "nombre": "Radio 2",
+          "url": "https://edge-st1-audio.masterhost.com.ar/listen/radio_2_fm/radio.mp3"
+        },
+        {
+          "nombre": "LV 10",
+          "url": "https://streamserver-2.xyz:8000/radio.aac"
+        },
+        {
+          "nombre": "Vorterix Mendoza",
+          "url": "https://radios.solumedia.com/6560/stream"
         }
       ]
     },
@@ -834,12 +910,670 @@
       ],
       "radios": [
         {
+          "nombre": "Zafiro",
+          "url": "https://01.solumedia.com.ar:9030/stream"
+        },
+        {
           "nombre": "Aurora Argentina",
           "url": "https://radio13.servidorderadio.net/9512/stream"
         },
         {
+          "nombre": "Montecristo",
+          "url": "https://icecast.grupoamericainterior.com.ar/Monte"
+        },
+        {
+          "nombre": "La Red (Bs. As.)",
+          "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/LA_RED_AM910AAC.aac"
+        },
+        {
           "nombre": "FM UTN",
           "url": "http://streaming.fmutn.com.ar:8000/FMUTN"
+        },
+        {
+          "nombre": "Brava",
+          "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/BRAVA_FM949.mp3"
+        },
+        {
+          "nombre": "Metropolitana",
+          "url": "https://masservidor.net:7176/;"
+        },
+        {
+          "nombre": "Una",
+          "url": "https://icecast.unomedios.com.ar/una"
+        },
+        {
+          "nombre": "Radio Universidad",
+          "url": "https://fm.uncu.edu.ar/"
+        },
+        {
+          "nombre": "Ayer",
+          "url": "https://icecast.unomedios.com.ar/ayer"
+        },
+        {
+          "nombre": "Nihuil",
+          "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/NIHUIL_AM680AAC.aac"
+        },
+        {
+          "nombre": "Estación del Sol",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/estacion_del_sol_1009/radio.mp3/:8100"
+        },
+        {
+          "nombre": "Del Sol - Fiesta",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/del_sol_fiesta/radio.mp3/:8150"
+        },
+        {
+          "nombre": "Del Sol - Lentos",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/del_sol_lentos/radio.mp3/:8110"
+        },
+        {
+          "nombre": "Del Sol - Play",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/del_sol_play/radio.mp3/:8120"
+        },
+        {
+          "nombre": "Del Sol - Retro",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/del_sol_retro/radio.mp3/:8130"
+        },
+        {
+          "nombre": "Del Sol - Rock",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/del_sol_rock/radio.mp3/:8140"
+        },
+        {
+          "nombre": "Red 101",
+          "url": "https://server7.hostradios.com/8114/stream"
+        },
+        {
+          "nombre": "Radio 2",
+          "url": "https://edge-st1-audio.masterhost.com.ar/listen/radio_2_fm/radio.mp3"
+        },
+        {
+          "nombre": "LV 10",
+          "url": "https://streamserver-2.xyz:8000/radio.aac"
+        },
+        {
+          "nombre": "Vorterix Mendoza",
+          "url": "https://radios.solumedia.com/6560/stream"
+        }
+      ]
+    },
+    {
+      "nombre": "Cámara · Muelle – Olas (Villa Gesell)",
+      "provincia": "Buenos Aires",
+      "ciudad": "Villa Gesell",
+      "fuentes": [
+        {
+          "tipo": "hls",
+          "url": "https://cammuelle2.gesell.com.ar/playlist.m3u8"
+        }
+      ],
+      "radios": [
+        {
+          "nombre": "Zafiro",
+          "url": "https://01.solumedia.com.ar:9030/stream"
+        },
+        {
+          "nombre": "Aurora Argentina",
+          "url": "https://radio13.servidorderadio.net/9512/stream"
+        },
+        {
+          "nombre": "Montecristo",
+          "url": "https://icecast.grupoamericainterior.com.ar/Monte"
+        },
+        {
+          "nombre": "La Red (Bs. As.)",
+          "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/LA_RED_AM910AAC.aac"
+        },
+        {
+          "nombre": "FM UTN",
+          "url": "http://streaming.fmutn.com.ar:8000/FMUTN"
+        },
+        {
+          "nombre": "Brava",
+          "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/BRAVA_FM949.mp3"
+        },
+        {
+          "nombre": "Metropolitana",
+          "url": "https://masservidor.net:7176/;"
+        },
+        {
+          "nombre": "Una",
+          "url": "https://icecast.unomedios.com.ar/una"
+        },
+        {
+          "nombre": "Radio Universidad",
+          "url": "https://fm.uncu.edu.ar/"
+        },
+        {
+          "nombre": "Ayer",
+          "url": "https://icecast.unomedios.com.ar/ayer"
+        },
+        {
+          "nombre": "Nihuil",
+          "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/NIHUIL_AM680AAC.aac"
+        },
+        {
+          "nombre": "Estación del Sol",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/estacion_del_sol_1009/radio.mp3/:8100"
+        },
+        {
+          "nombre": "Del Sol - Fiesta",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/del_sol_fiesta/radio.mp3/:8150"
+        },
+        {
+          "nombre": "Del Sol - Lentos",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/del_sol_lentos/radio.mp3/:8110"
+        },
+        {
+          "nombre": "Del Sol - Play",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/del_sol_play/radio.mp3/:8120"
+        },
+        {
+          "nombre": "Del Sol - Retro",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/del_sol_retro/radio.mp3/:8130"
+        },
+        {
+          "nombre": "Del Sol - Rock",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/del_sol_rock/radio.mp3/:8140"
+        },
+        {
+          "nombre": "Red 101",
+          "url": "https://server7.hostradios.com/8114/stream"
+        },
+        {
+          "nombre": "Radio 2",
+          "url": "https://edge-st1-audio.masterhost.com.ar/listen/radio_2_fm/radio.mp3"
+        },
+        {
+          "nombre": "LV 10",
+          "url": "https://streamserver-2.xyz:8000/radio.aac"
+        },
+        {
+          "nombre": "Vorterix Mendoza",
+          "url": "https://radios.solumedia.com/6560/stream"
+        }
+      ]
+    },
+    {
+      "nombre": "Cámara · Bosque Histórico (Villa Gesell)",
+      "provincia": "Buenos Aires",
+      "ciudad": "Villa Gesell",
+      "fuentes": [
+        {
+          "tipo": "hls",
+          "url": "https://cambosque.gesell.com.ar/playlist.m3u8"
+        }
+      ],
+      "radios": [
+        {
+          "nombre": "Zafiro",
+          "url": "https://01.solumedia.com.ar:9030/stream"
+        },
+        {
+          "nombre": "Aurora Argentina",
+          "url": "https://radio13.servidorderadio.net/9512/stream"
+        },
+        {
+          "nombre": "Montecristo",
+          "url": "https://icecast.grupoamericainterior.com.ar/Monte"
+        },
+        {
+          "nombre": "La Red (Bs. As.)",
+          "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/LA_RED_AM910AAC.aac"
+        },
+        {
+          "nombre": "FM UTN",
+          "url": "http://streaming.fmutn.com.ar:8000/FMUTN"
+        },
+        {
+          "nombre": "Brava",
+          "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/BRAVA_FM949.mp3"
+        },
+        {
+          "nombre": "Metropolitana",
+          "url": "https://masservidor.net:7176/;"
+        },
+        {
+          "nombre": "Una",
+          "url": "https://icecast.unomedios.com.ar/una"
+        },
+        {
+          "nombre": "Radio Universidad",
+          "url": "https://fm.uncu.edu.ar/"
+        },
+        {
+          "nombre": "Ayer",
+          "url": "https://icecast.unomedios.com.ar/ayer"
+        },
+        {
+          "nombre": "Nihuil",
+          "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/NIHUIL_AM680AAC.aac"
+        },
+        {
+          "nombre": "Estación del Sol",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/estacion_del_sol_1009/radio.mp3/:8100"
+        },
+        {
+          "nombre": "Del Sol - Fiesta",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/del_sol_fiesta/radio.mp3/:8150"
+        },
+        {
+          "nombre": "Del Sol - Lentos",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/del_sol_lentos/radio.mp3/:8110"
+        },
+        {
+          "nombre": "Del Sol - Play",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/del_sol_play/radio.mp3/:8120"
+        },
+        {
+          "nombre": "Del Sol - Retro",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/del_sol_retro/radio.mp3/:8130"
+        },
+        {
+          "nombre": "Del Sol - Rock",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/del_sol_rock/radio.mp3/:8140"
+        },
+        {
+          "nombre": "Red 101",
+          "url": "https://server7.hostradios.com/8114/stream"
+        },
+        {
+          "nombre": "Radio 2",
+          "url": "https://edge-st1-audio.masterhost.com.ar/listen/radio_2_fm/radio.mp3"
+        },
+        {
+          "nombre": "LV 10",
+          "url": "https://streamserver-2.xyz:8000/radio.aac"
+        },
+        {
+          "nombre": "Vorterix Mendoza",
+          "url": "https://radios.solumedia.com/6560/stream"
+        }
+      ]
+    },
+    {
+      "nombre": "Cámara · Faro Querandí",
+      "provincia": "Buenos Aires",
+      "ciudad": "Reserva Faro Querandí",
+      "fuentes": [
+        {
+          "tipo": "hls",
+          "url": "https://camfaro.gesell.com.ar/playlist.m3u8"
+        }
+      ],
+      "radios": [
+        {
+          "nombre": "Zafiro",
+          "url": "https://01.solumedia.com.ar:9030/stream"
+        },
+        {
+          "nombre": "Aurora Argentina",
+          "url": "https://radio13.servidorderadio.net/9512/stream"
+        },
+        {
+          "nombre": "Montecristo",
+          "url": "https://icecast.grupoamericainterior.com.ar/Monte"
+        },
+        {
+          "nombre": "La Red (Bs. As.)",
+          "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/LA_RED_AM910AAC.aac"
+        },
+        {
+          "nombre": "FM UTN",
+          "url": "http://streaming.fmutn.com.ar:8000/FMUTN"
+        },
+        {
+          "nombre": "Brava",
+          "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/BRAVA_FM949.mp3"
+        },
+        {
+          "nombre": "Metropolitana",
+          "url": "https://masservidor.net:7176/;"
+        },
+        {
+          "nombre": "Una",
+          "url": "https://icecast.unomedios.com.ar/una"
+        },
+        {
+          "nombre": "Radio Universidad",
+          "url": "https://fm.uncu.edu.ar/"
+        },
+        {
+          "nombre": "Ayer",
+          "url": "https://icecast.unomedios.com.ar/ayer"
+        },
+        {
+          "nombre": "Nihuil",
+          "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/NIHUIL_AM680AAC.aac"
+        },
+        {
+          "nombre": "Estación del Sol",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/estacion_del_sol_1009/radio.mp3/:8100"
+        },
+        {
+          "nombre": "Del Sol - Fiesta",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/del_sol_fiesta/radio.mp3/:8150"
+        },
+        {
+          "nombre": "Del Sol - Lentos",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/del_sol_lentos/radio.mp3/:8110"
+        },
+        {
+          "nombre": "Del Sol - Play",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/del_sol_play/radio.mp3/:8120"
+        },
+        {
+          "nombre": "Del Sol - Retro",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/del_sol_retro/radio.mp3/:8130"
+        },
+        {
+          "nombre": "Del Sol - Rock",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/del_sol_rock/radio.mp3/:8140"
+        },
+        {
+          "nombre": "Red 101",
+          "url": "https://server7.hostradios.com/8114/stream"
+        },
+        {
+          "nombre": "Radio 2",
+          "url": "https://edge-st1-audio.masterhost.com.ar/listen/radio_2_fm/radio.mp3"
+        },
+        {
+          "nombre": "LV 10",
+          "url": "https://streamserver-2.xyz:8000/radio.aac"
+        },
+        {
+          "nombre": "Vorterix Mendoza",
+          "url": "https://radios.solumedia.com/6560/stream"
+        }
+      ]
+    },
+    {
+      "nombre": "Cámara · Calle 34 y playa",
+      "provincia": "Buenos Aires",
+      "ciudad": "Entre Las Gaviotas y Mar Azul",
+      "fuentes": [
+        {
+          "tipo": "hls",
+          "url": "https://cammarazul3.gesell.com.ar/playlist.m3u8"
+        }
+      ],
+      "radios": [
+        {
+          "nombre": "Zafiro",
+          "url": "https://01.solumedia.com.ar:9030/stream"
+        },
+        {
+          "nombre": "Aurora Argentina",
+          "url": "https://radio13.servidorderadio.net/9512/stream"
+        },
+        {
+          "nombre": "Montecristo",
+          "url": "https://icecast.grupoamericainterior.com.ar/Monte"
+        },
+        {
+          "nombre": "La Red (Bs. As.)",
+          "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/LA_RED_AM910AAC.aac"
+        },
+        {
+          "nombre": "FM UTN",
+          "url": "http://streaming.fmutn.com.ar:8000/FMUTN"
+        },
+        {
+          "nombre": "Brava",
+          "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/BRAVA_FM949.mp3"
+        },
+        {
+          "nombre": "Metropolitana",
+          "url": "https://masservidor.net:7176/;"
+        },
+        {
+          "nombre": "Una",
+          "url": "https://icecast.unomedios.com.ar/una"
+        },
+        {
+          "nombre": "Radio Universidad",
+          "url": "https://fm.uncu.edu.ar/"
+        },
+        {
+          "nombre": "Ayer",
+          "url": "https://icecast.unomedios.com.ar/ayer"
+        },
+        {
+          "nombre": "Nihuil",
+          "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/NIHUIL_AM680AAC.aac"
+        },
+        {
+          "nombre": "Estación del Sol",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/estacion_del_sol_1009/radio.mp3/:8100"
+        },
+        {
+          "nombre": "Del Sol - Fiesta",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/del_sol_fiesta/radio.mp3/:8150"
+        },
+        {
+          "nombre": "Del Sol - Lentos",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/del_sol_lentos/radio.mp3/:8110"
+        },
+        {
+          "nombre": "Del Sol - Play",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/del_sol_play/radio.mp3/:8120"
+        },
+        {
+          "nombre": "Del Sol - Retro",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/del_sol_retro/radio.mp3/:8130"
+        },
+        {
+          "nombre": "Del Sol - Rock",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/del_sol_rock/radio.mp3/:8140"
+        },
+        {
+          "nombre": "Red 101",
+          "url": "https://server7.hostradios.com/8114/stream"
+        },
+        {
+          "nombre": "Radio 2",
+          "url": "https://edge-st1-audio.masterhost.com.ar/listen/radio_2_fm/radio.mp3"
+        },
+        {
+          "nombre": "LV 10",
+          "url": "https://streamserver-2.xyz:8000/radio.aac"
+        },
+        {
+          "nombre": "Vorterix Mendoza",
+          "url": "https://radios.solumedia.com/6560/stream"
+        }
+      ]
+    },
+    {
+      "nombre": "Cámara · Buenos Aires y playa (Villa Gesell)",
+      "provincia": "Buenos Aires",
+      "ciudad": "Villa Gesell",
+      "fuentes": [
+        {
+          "tipo": "hls",
+          "url": "https://cambsasyplaya.gesell.com.ar/playlist.m3u8"
+        }
+      ],
+      "radios": [
+        {
+          "nombre": "Zafiro",
+          "url": "https://01.solumedia.com.ar:9030/stream"
+        },
+        {
+          "nombre": "Aurora Argentina",
+          "url": "https://radio13.servidorderadio.net/9512/stream"
+        },
+        {
+          "nombre": "Montecristo",
+          "url": "https://icecast.grupoamericainterior.com.ar/Monte"
+        },
+        {
+          "nombre": "La Red (Bs. As.)",
+          "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/LA_RED_AM910AAC.aac"
+        },
+        {
+          "nombre": "FM UTN",
+          "url": "http://streaming.fmutn.com.ar:8000/FMUTN"
+        },
+        {
+          "nombre": "Brava",
+          "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/BRAVA_FM949.mp3"
+        },
+        {
+          "nombre": "Metropolitana",
+          "url": "https://masservidor.net:7176/;"
+        },
+        {
+          "nombre": "Una",
+          "url": "https://icecast.unomedios.com.ar/una"
+        },
+        {
+          "nombre": "Radio Universidad",
+          "url": "https://fm.uncu.edu.ar/"
+        },
+        {
+          "nombre": "Ayer",
+          "url": "https://icecast.unomedios.com.ar/ayer"
+        },
+        {
+          "nombre": "Nihuil",
+          "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/NIHUIL_AM680AAC.aac"
+        },
+        {
+          "nombre": "Estación del Sol",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/estacion_del_sol_1009/radio.mp3/:8100"
+        },
+        {
+          "nombre": "Del Sol - Fiesta",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/del_sol_fiesta/radio.mp3/:8150"
+        },
+        {
+          "nombre": "Del Sol - Lentos",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/del_sol_lentos/radio.mp3/:8110"
+        },
+        {
+          "nombre": "Del Sol - Play",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/del_sol_play/radio.mp3/:8120"
+        },
+        {
+          "nombre": "Del Sol - Retro",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/del_sol_retro/radio.mp3/:8130"
+        },
+        {
+          "nombre": "Del Sol - Rock",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/del_sol_rock/radio.mp3/:8140"
+        },
+        {
+          "nombre": "Red 101",
+          "url": "https://server7.hostradios.com/8114/stream"
+        },
+        {
+          "nombre": "Radio 2",
+          "url": "https://edge-st1-audio.masterhost.com.ar/listen/radio_2_fm/radio.mp3"
+        },
+        {
+          "nombre": "LV 10",
+          "url": "https://streamserver-2.xyz:8000/radio.aac"
+        },
+        {
+          "nombre": "Vorterix Mendoza",
+          "url": "https://radios.solumedia.com/6560/stream"
+        }
+      ]
+    },
+    {
+      "nombre": "Cámara · Paseo 112 y playa (Villa Gesell)",
+      "provincia": "Buenos Aires",
+      "ciudad": "Villa Gesell",
+      "fuentes": [
+        {
+          "tipo": "hls",
+          "url": "https://cam112yplaya.gesell.com.ar/playlist.m3u8"
+        }
+      ],
+      "radios": [
+        {
+          "nombre": "Zafiro",
+          "url": "https://01.solumedia.com.ar:9030/stream"
+        },
+        {
+          "nombre": "Aurora Argentina",
+          "url": "https://radio13.servidorderadio.net/9512/stream"
+        },
+        {
+          "nombre": "Montecristo",
+          "url": "https://icecast.grupoamericainterior.com.ar/Monte"
+        },
+        {
+          "nombre": "La Red (Bs. As.)",
+          "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/LA_RED_AM910AAC.aac"
+        },
+        {
+          "nombre": "FM UTN",
+          "url": "http://streaming.fmutn.com.ar:8000/FMUTN"
+        },
+        {
+          "nombre": "Brava",
+          "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/BRAVA_FM949.mp3"
+        },
+        {
+          "nombre": "Metropolitana",
+          "url": "https://masservidor.net:7176/;"
+        },
+        {
+          "nombre": "Una",
+          "url": "https://icecast.unomedios.com.ar/una"
+        },
+        {
+          "nombre": "Radio Universidad",
+          "url": "https://fm.uncu.edu.ar/"
+        },
+        {
+          "nombre": "Ayer",
+          "url": "https://icecast.unomedios.com.ar/ayer"
+        },
+        {
+          "nombre": "Nihuil",
+          "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/NIHUIL_AM680AAC.aac"
+        },
+        {
+          "nombre": "Estación del Sol",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/estacion_del_sol_1009/radio.mp3/:8100"
+        },
+        {
+          "nombre": "Del Sol - Fiesta",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/del_sol_fiesta/radio.mp3/:8150"
+        },
+        {
+          "nombre": "Del Sol - Lentos",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/del_sol_lentos/radio.mp3/:8110"
+        },
+        {
+          "nombre": "Del Sol - Play",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/del_sol_play/radio.mp3/:8120"
+        },
+        {
+          "nombre": "Del Sol - Retro",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/del_sol_retro/radio.mp3/:8130"
+        },
+        {
+          "nombre": "Del Sol - Rock",
+          "url": "https://edge-recdirect.masterhost.com.ar/st1/icy/del_sol_rock/radio.mp3/:8140"
+        },
+        {
+          "nombre": "Red 101",
+          "url": "https://server7.hostradios.com/8114/stream"
+        },
+        {
+          "nombre": "Radio 2",
+          "url": "https://edge-st1-audio.masterhost.com.ar/listen/radio_2_fm/radio.mp3"
+        },
+        {
+          "nombre": "LV 10",
+          "url": "https://streamserver-2.xyz:8000/radio.aac"
+        },
+        {
+          "nombre": "Vorterix Mendoza",
+          "url": "https://radios.solumedia.com/6560/stream"
         }
       ]
     }
