@@ -13,8 +13,8 @@ android {
         applicationId = "ar.telecanales"
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
-        versionName = "0.1"
+        versionCode = 2
+        versionName = "0.2"
 
         val canalesUrl = providers.gradleProperty("canalesUrl").getOrElse("")
         buildConfigField("String", "CANALES_URL", "\"$canalesUrl\"")
@@ -47,4 +47,8 @@ dependencies {
     implementation("androidx.media3:media3-exoplayer:$media3")
     implementation("androidx.media3:media3-exoplayer-hls:$media3")
     implementation("androidx.media3:media3-ui:$media3")
+    implementation("androidx.media3:media3-session:$media3")
+
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20240303")
 }
