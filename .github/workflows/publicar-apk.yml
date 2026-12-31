@@ -18,7 +18,11 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
+      - name: Preparar Android SDK
+        shell: bash
+        run: |
+          sdkmanager --version
+          sdkmanager 'platform-tools' 'platforms;android-37' 'build-tools;36.0.0'
       - name: Calcular versión
         shell: bash
         run: |
