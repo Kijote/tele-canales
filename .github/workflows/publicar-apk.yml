@@ -46,7 +46,22 @@ jobs:
           echo "ORG_GRADLE_PROJECT_apkVersionCode=$code" >> "$GITHUB_ENV"
           echo "ORG_GRADLE_PROJECT_apkVersionName=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
       - name: Compilar y ejecutar pruebas
-        run: ./gradlew --no-daemon :app:testReleaseUnitTest :app:assembleRelease
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./gradlew --no-daemon :app:tasks --all > "$RUNNER_TEMP/gradle-tasks.txt"
+          cat "$RUNNER_TEMP/gradle-tasks.txt"
+          mapfile -t tests < <(awk '$1 ~ /^test.*(UnitTest|HostTest)$/ {print $1}' "$RUNNER_TEMP/gradle-tasks.txt" | sort -u)
+          if (( ${#tests[@]} == 0 )); then
+            echo "::error::No se encontraron tareas de pruebas unitarias"
+            exit 1
+          fi
+          for i in "${!tests[@]}"; do tests[$i]=":app:${tests[$i]}"; done
+          ./gradlew --no-daemon "${tests[@]}" :app:assembleRelease
+          if ! find app/build -type f -name 'TEST-*.xml' -print -quit | grep -q .; then
+            echo "::error::No se generaron resultados de pruebas"
+            exit 1
+          fi
       - name: Firmar y verificar el APK
         shell: bash
         env:
