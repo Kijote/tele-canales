@@ -2,6 +2,7 @@ name: Publicar APK
 on:
   push:
     tags: ['v*']
+    branches: ['release/v*']
 
 permissions:
   contents: read
@@ -22,6 +23,8 @@ jobs:
         shell: bash
         run: |
           set -eu
+          GITHUB_REF_NAME=${GITHUB_REF_NAME#release/}
+          echo "RELEASE_TAG=$GITHUB_REF_NAME" >> "$GITHUB_ENV"
           if [[ ! "$GITHUB_REF_NAME" =~ ^v(0|[1-9][0-9]{0,3})\.(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,2})$ ]]; then
             echo "::error::Usá un tag estable con formato v1.2.3"
             exit 1
@@ -53,4 +56,9 @@ jobs:
       - name: Publicar release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" "$RUNNER_TEMP/app.apk" --verify-tag --generate-notes --title "Tele Canales ${GITHUB_REF_NAME#v}"
+        run: |
+          if [[ "$GITHUB_REF_TYPE" == branch ]]; then
+            gh release create "$RELEASE_TAG" "$RUNNER_TEMP/app.apk" --target "$GITHUB_SHA" --generate-notes --title "Tele Canales ${RELEASE_TAG#v}"
+          else
+            gh release create "$RELEASE_TAG" "$RUNNER_TEMP/app.apk" --verify-tag --generate-notes --title "Tele Canales ${RELEASE_TAG#v}"
+          fi
