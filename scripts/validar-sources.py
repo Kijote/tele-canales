@@ -38,7 +38,7 @@ def test(source):
                 result["resolution_warning"] = str(e)
         if kind == "youtube":
             p = subprocess.run(["yt-dlp", "--no-playlist", "-f", "best[protocol^=m3u8]/best", "-g", url],
-                               capture_output=True, text=True, timeout=60, check=True)
+                               capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60, check=True)
             resolved = p.stdout.strip().splitlines()[0]
         cmd = ["ffmpeg", "-hide_banner", "-nostdin", "-loglevel", "info",
                "-rw_timeout", "15000000", "-i", resolved, "-t", str(DURATION),
@@ -48,7 +48,7 @@ def test(source):
         else:
             cmd += ["-map", "0:v:0", "-map", "0:a:0?", "-vf", "freezedetect=n=-60dB:d=10", "-af", "silencedetect=n=-50dB:d=5"]
         cmd += ["-f", "null", "-"]
-        p = subprocess.run(cmd, capture_output=True, text=True, timeout=210)
+        p = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=210)
         log = p.stderr.replace(resolved, url)
         times = [int(v) / 1000000 for v in re.findall(r"^out_time_us=(\d+)$", p.stdout, re.M)]
         seconds = max(times, default=0)
@@ -57,13 +57,16 @@ def test(source):
                       anomalies=anomalies, streams=[l.strip() for l in log.splitlines() if "Stream #" in l],
                       format=next((l.strip() for l in log.splitlines() if l.startswith("Input #")), "unknown"))
         result["estado"] = "FAIL" if p.returncode or seconds < DURATION - 2 else ("WARN" if anomalies or result.get("resolution_warning") else "PASS")
+    except subprocess.CalledProcessError as e:
+        log = (e.stderr or '').replace(resolved, url)
+        result['error'] = log[-4000:] or str(e)
     except subprocess.TimeoutExpired:
         result["error"] = "Timeout de resolución o decodificación"
     except Exception as e:
         result["error"] = type(e).__name__ + ": " + str(e)
     result["elapsed_seconds"] = round(time.monotonic() - start, 2)
     (OUT / (key + ".log")).write_text(log)
-    print(name, result["estado"], result.get("decoded_seconds", 0), flush=True)
+    print(name, kind, result["estado"], result.get("decoded_seconds", 0), result.get("error", "")[:500], flush=True)
     return result
 
 with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
