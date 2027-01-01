@@ -10,21 +10,32 @@ DURATION = 120
 OUT = pathlib.Path("informes-sources")
 OUT.mkdir(exist_ok=True)
 catalog = json.loads(pathlib.Path("catalogo/canales.json").read_text())
-sources = [(r["id"], r["nombre"], "radio", r["url"]) for r in catalog["radios"]]
+sources = [(r["id"], r["nombre"], "radio", r["url"], {}) for r in catalog["radios"]]
 for c in catalog["canales"]:
-    if c.get("tipo") != "camara":
-        continue
     for i, f in enumerate(c["fuentes"]):
-        url = f.get("url") or "https://www.youtube.com/channel/" + f["canal"] + "/live"
-        sources.append((c["id"] + "-" + str(i), c["nombre"], f["tipo"], url))
+        url = f.get("url") or f.get("pagina") or "https://www.youtube.com/channel/" + f["canal"] + "/live"
+        sources.append((c["id"] + "-" + str(i), c["nombre"], f["tipo"], url, f))
 
 def test(source):
-    key, name, kind, url = source
+    key, name, kind, url, config = source
     result = dict(id=key, nombre=name, tipo=kind, url=url, estado="FAIL")
     start = time.monotonic()
     log = ""
     try:
         resolved = url
+        if config.get("pagina") and config.get("patron"):
+            import urllib.request
+            try:
+                with urllib.request.urlopen(urllib.request.Request(config["pagina"], headers={"User-Agent": "Mozilla/5.0"}), timeout=15) as response:
+                    body = response.read(4000000).decode("utf-8", errors="replace")
+                match = re.search(config["patron"], body)
+                if not match:
+                    raise ValueError("No se encontró playlist dinámica")
+                resolved = match.group(1).replace("\\/", "/")
+            except Exception as e:
+                if not config.get("url"):
+                    raise
+                result["resolution_warning"] = str(e)
         if kind == "youtube":
             p = subprocess.run(["yt-dlp", "--no-playlist", "-f", "best[protocol^=m3u8]/best", "-g", url],
                                capture_output=True, text=True, timeout=60, check=True)
@@ -35,7 +46,7 @@ def test(source):
         if kind == "radio":
             cmd += ["-map", "0:a:0", "-vn", "-af", "silencedetect=n=-50dB:d=5"]
         else:
-            cmd += ["-map", "0:v:0", "-an", "-vf", "freezedetect=n=-60dB:d=10"]
+            cmd += ["-map", "0:v:0", "-map", "0:a:0?", "-vf", "freezedetect=n=-60dB:d=10", "-af", "silencedetect=n=-50dB:d=5"]
         cmd += ["-f", "null", "-"]
         p = subprocess.run(cmd, capture_output=True, text=True, timeout=210)
         log = p.stderr.replace(resolved, url)
@@ -45,7 +56,7 @@ def test(source):
         result.update(decoded_seconds=seconds, exit_code=p.returncode,
                       anomalies=anomalies, streams=[l.strip() for l in log.splitlines() if "Stream #" in l],
                       format=next((l.strip() for l in log.splitlines() if l.startswith("Input #")), "unknown"))
-        result["estado"] = "FAIL" if p.returncode or seconds < DURATION - 2 else ("WARN" if anomalies else "PASS")
+        result["estado"] = "FAIL" if p.returncode or seconds < DURATION - 2 else ("WARN" if anomalies or result.get("resolution_warning") else "PASS")
     except subprocess.TimeoutExpired:
         result["error"] = "Timeout de resolución o decodificación"
     except Exception as e:
