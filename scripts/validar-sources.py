@@ -37,7 +37,7 @@ def test(source):
                     raise
                 result["resolution_warning"] = str(e)
         if kind == "youtube":
-            p = subprocess.run(["yt-dlp", "--no-playlist", "-f", "best[protocol^=m3u8]/best", "-g", url],
+            p = subprocess.run(["yt-dlp", "--js-runtimes", "node", "--no-playlist", "-f", "best[protocol^=m3u8]/best", "-g", url],
                                capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60, check=True)
             resolved = p.stdout.strip().splitlines()[0]
         cmd = ["ffmpeg", "-hide_banner", "-nostdin", "-loglevel", "info",
@@ -56,6 +56,8 @@ def test(source):
         result.update(decoded_seconds=seconds, exit_code=p.returncode,
                       anomalies=anomalies, streams=[l.strip() for l in log.splitlines() if "Stream #" in l],
                       format=next((l.strip() for l in log.splitlines() if l.startswith("Input #")), "unknown"))
+        if p.returncode:
+            result["error"] = log[-4000:]
         result["estado"] = "FAIL" if p.returncode or seconds < DURATION - 2 else ("WARN" if anomalies or result.get("resolution_warning") else "PASS")
     except subprocess.CalledProcessError as e:
         log = (e.stderr or '').replace(resolved, url)

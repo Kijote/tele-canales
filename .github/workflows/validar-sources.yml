@@ -22,11 +22,14 @@ jobs:
       - uses: actions/checkout@v5
         with:
           ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: Instalar herramientas
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
-          python3 -m pip install --upgrade yt-dlp
+          python3 -m pip install --upgrade 'yt-dlp[default]'
       - name: Validar continuidad
         run: python3 scripts/validar-sources.py
       - uses: actions/upload-artifact@v4
